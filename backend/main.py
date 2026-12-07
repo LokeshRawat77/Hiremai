@@ -5,6 +5,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from groq import Groq
 from pydantic import BaseModel
 from pypdf import PdfReader
@@ -173,21 +175,24 @@ def read_pdf(file_path: Path):
 
 @app.get("/")
 def home():
-    # resume_text=read_pdf(Path("my_resume.pdf"))
-    # resume=parse_resume(resume_text)
-    return {
-        "message" : "This is home page "
-    }
+    return FileResponse(Path(__file__).parent.parent / "frontend" / "dist" / "index.html")
+
+@app.get("/{full_path:path}")
+def serve_frontend(full_path: str):
+    dist = Path(__file__).parent.parent / "frontend" / "dist"
+    file = dist / full_path
+    if file.exists() and file.is_file():
+        return FileResponse(file)
+    return FileResponse(dist / "index.html")
 
 
+
+_resume_text = read_pdf(Path(__file__).with_name("Lokesh_Rawat_Resume.pdf"))
+_resume = parse_resume(_resume_text)
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    resume_text=read_pdf(Path(__file__).with_name("LOKESH__RAWAT.pdf"))
-    resume=parse_resume(resume_text)
-    answer=ask_candidate(request.question, resume)
-    return {
-        "answer": answer
-    }
+    answer = ask_candidate(request.question, _resume)
+    return {"answer": answer}
 
 

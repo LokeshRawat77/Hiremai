@@ -3,10 +3,10 @@ import './App.css'
 
 const PROFILE = {
   name: 'Lokesh Rawat',
-  role: 'Software Developer',
-  skills: ['Python', 'FastAPI', 'React', 'Machine Learning', 'SQL', 'Docker'],
-  experience: ['AI/ML Projects', 'Full Stack Development', 'API Design'],
-  education: 'B.Tech Computer Science',
+  role: 'RPA & AI Developer',
+  skills: ['Python', 'FastAPI', 'LangChain', 'LLM / Groq API', 'SQL', 'Automation Anywhere', 'Pandas', 'Azure'],
+  experience: ['RPA & AI Developer @ eMindz', 'Data Science Intern @ The Developers Arena', 'AI Resume Parser', 'FastAPI REST API', 'Sales Analytics'],
+  education: 'B.Tech Computer Science & Engineering (2026)',
 }
 
 const SUGGESTIONS = [
@@ -62,11 +62,11 @@ function LandingPage({ onStart, dark, setDark }) {
           </div>
           <div className="landing-badge">AI Powered</div>
         </div>
-        <h1 className="landing-title">HireMai</h1>
+        <h1 className="landing-title">HireMe</h1>
         <p className="landing-sub">Your intelligent candidate interview assistant</p>
 
         <div className="landing-profile-card">
-          <div className="lp-initials">{PROFILE.name.split(' ').map(n => n[0]).join('')}</div>
+          <img src="/avatar.jpg" className="lp-initials" style={{objectFit:'cover'}} alt="Lokesh Rawat" />
           <div>
             <div className="lp-name">{PROFILE.name}</div>
             <div className="lp-role">{PROFILE.role}</div>
@@ -107,7 +107,7 @@ function Sidebar({ onAsk, onClose }) {
       </div>
 
       <div className="sidebar-profile">
-        <div className="sidebar-avatar">{PROFILE.name.split(' ').map(n => n[0]).join('')}</div>
+        <img src="/avatar.jpg" className="sidebar-avatar" style={{objectFit:'cover'}} alt="Lokesh Rawat" />
         <div className="sidebar-name">{PROFILE.name}</div>
         <div className="sidebar-role">{PROFILE.role}</div>
         <div className="online-badge"><span className="dot" />Available</div>
@@ -155,7 +155,7 @@ function Sidebar({ onAsk, onClose }) {
 export default function App() {
   const [page, setPage] = useState('landing')
   const [messages, setMessages] = useState([
-    { role: 'assistant', text: `Hi! I'm HireMai 👋 Ask me anything about ${PROFILE.name}.`, time: now() }
+    { role: 'assistant', text: `Hi! I'm HireMe 👋 Ask me anything about ${PROFILE.name}.`, time: now() }
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -185,8 +185,9 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: q })
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data?.detail ?? `Error ${res.status}`)
+      const text = await res.text()
+      if (!res.ok) throw new Error(text || `Error ${res.status}`)
+      const data = JSON.parse(text)
       setMessages(prev => [...prev, { role: 'assistant', text: data.answer, time: now() }])
     } catch (err) {
       setMessages(prev => [...prev, { role: 'assistant', text: `⚠️ ${err.message}`, time: now() }])
@@ -196,7 +197,7 @@ export default function App() {
   }
 
   const clearChat = () => setMessages([
-    { role: 'assistant', text: `Hi! I'm HireMai 👋 Ask me anything about ${PROFILE.name}.`, time: now() }
+    { role: 'assistant', text: `Hi! I'm HireMe 👋 Ask me anything about ${PROFILE.name}.`, time: now() }
   ])
 
   const handleKey = (e) => {
@@ -231,7 +232,7 @@ export default function App() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7H3a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7 14v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2H7m-4 6h18v2H3v-2z"/></svg>
             </div>
             <div>
-              <div className="header-title">HireMai</div>
+              <div className="header-title">HireMe</div>
               <div className="status"><span className="dot" />Online</div>
             </div>
           </div>
