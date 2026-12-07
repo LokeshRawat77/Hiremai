@@ -173,17 +173,18 @@ def read_pdf(file_path: Path):
 
     return text
 
+_dist = Path(__file__).parent.parent / "frontend" / "dist"
+
 @app.get("/")
 def home():
-    return FileResponse(Path(__file__).parent.parent / "frontend" / "dist" / "index.html")
+    return FileResponse(_dist / "index.html")
 
 @app.get("/{full_path:path}")
 def serve_frontend(full_path: str):
-    dist = Path(__file__).parent.parent / "frontend" / "dist"
-    file = dist / full_path
+    file = _dist / full_path
     if file.exists() and file.is_file():
         return FileResponse(file)
-    return FileResponse(dist / "index.html")
+    return FileResponse(_dist / "index.html")
 
 
 
